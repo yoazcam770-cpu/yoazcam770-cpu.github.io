@@ -174,7 +174,7 @@ def build():
     if SITE_URL:
         import datetime
         today = datetime.date.today().isoformat()
-        order = ['index.html', 'method.html', 'gift.html', 'haftara.html', 'courses.html', 'yamim-noraim.html', 'ask.html']
+        order = ['index.html', 'method.html', 'gift.html', 'haftara.html', 'courses.html', 'ask.html']
         urls = ''.join(f'  <url><loc>{SITE_URL}{"" if f == "index.html" else f}</loc><lastmod>{today}</lastmod></url>\n' for f in order)
         open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
