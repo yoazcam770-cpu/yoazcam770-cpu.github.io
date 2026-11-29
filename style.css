@@ -403,6 +403,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--gold-deep); }
 
 /* כרטיסי קורסים */
 .course-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.course-cards--4 { grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .ccard { display: flex; flex-direction: column; background: var(--paper); border-radius: 24px; overflow: hidden; border: 1px solid var(--line-soft); box-shadow: 0 18px 40px -30px rgba(13, 29, 63, .7); transition: transform .3s, box-shadow .3s; text-decoration: none; }
 .ccard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
 .ccard__img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy); }

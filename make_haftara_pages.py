@@ -125,7 +125,7 @@ PICKER = '''
           <h2 class="t">באיזה נוסח <em>אתה קורא?</em></h2>
           <p class="lead" data-edit="haftara.n1" data-label="כל נוסח מקבל קורס משלו">כל נוסח מקבל קורס משלו, עם המנגינה והתבניות של הנוסח שלך.</p>
         </div>
-        <div class="course-cards">'''
+        <div class="course-cards course-cards--4">'''
 for k, nm, n, about, img in NUS:
     PICKER += f'''
           <a class="ccard rv" href="haftara-{k}.html">
