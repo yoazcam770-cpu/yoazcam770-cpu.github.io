@@ -39,7 +39,7 @@ def page(key, name, n, about, img):
           <p class="hero__sub">ללמוד את טעמי ההפטרה בנוסח {name}, לשנן עם {n} תבניות מוקלטות ולקרוא יחד את הפטרת פנחס.</p>
           <p class="hero__p">בהפטרה הניקוד והטעמים כבר כתובים מולך, אבל המנגינה שונה מטעמי התורה. הקורס מלמד אותך את המנגינה של טעמי ההפטרה ואיך להתכונן לקריאה בצורה מסודרת. {about}</p>
           <div class="hero__acts">
-            <a class="btn btn--lg" href="#join"><span>הקורס ייפתח בקרוב!</span></a>
+            <a class="btn btn--lg" href="#join"><span>אני רוצה להצטרף לקורס</span></a>
             <a class="link-arrow link-arrow--light" href="#learn">מה לומדים? ↓</a>
           </div>
           <ul class="hero__ticks">
@@ -50,17 +50,21 @@ def page(key, name, n, about, img):
         </div>
 
         <div class="price rv" id="join">
-          <span class="price__tag">בקרוב!</span>
+          <span class="price__tag">מחיר השקה</span>
           <p class="price__name">קורס קריאת ההפטרה בנוסח {name}</p>
-          <p class="price__num">בקרוב!</p>
-          <p class="price__once">הקורס ייפתח בקרוב. רוצה שאעדכן אותך?</p>
+          <p class="price__num">67<small>ש"ח</small></p>
+          <p class="price__once">תשלום חד פעמי</p>
           <ul class="price__incl">
             <li>מבוא וטעמי ההפטרה בנוסח {name}</li>
             <li>{n} תבניות מוקלטות לשינון</li>
             <li>קריאה משותפת של הפטרת פנחס</li>
             <li>גישה למשך שנה</li>
           </ul>
-          <a class="btn btn--block" href="{notify}" target="_blank" rel="noopener">עדכנו אותי כשהקורס נפתח</a>
+          <div class="rm-slot" data-pay-form data-nusach="{name}">
+            <!-- טופס רב מסר: הרשמה לקורס ההפטרה. הקונה בוחר נוסח, משלם, ונכנס לרשימת הרוכשים של הנוסח -->
+            <script type="text/javascript" src="//form2.ravpage.co.il/c8da7c05a57197fcdedc7f2bfc0efc366AE70B96" charset="UTF-8"></script>
+          </div>
+          <p class="price__secure">{{{{ic:lock}}}}<span>התשלום מתבצע בדף תשלום מאובטח. הרכישה כפופה ל<a href="#" data-modal="terms">תקנון</a>.</span></p>
         </div>
       </div>
     </section>
@@ -106,7 +110,7 @@ def page(key, name, n, about, img):
         <h2>רוצה לקרוא הפטרה <em>בנוסח {name}?</em></h2>
         <p class="lead">יש שאלה? אפשר לפנות ליועז בוואטסאפ או במייל.</p>
         <div class="center-acts">
-          <a class="btn btn--lg" href="{notify}" target="_blank" rel="noopener"><span>עדכנו אותי כשהקורס נפתח</span></a>
+          <a class="btn btn--lg" href="#join"><span>אני רוצה להצטרף לקורס</span></a>
           <a class="btn btn--line btn--lg" href="{{{{wa}}}}" target="_blank" rel="noopener"><span>שאלה בוואטסאפ</span></a>
         </div>
         <p class="lead" style="margin-top:28px">נוסח אחר?</p>
@@ -129,7 +133,7 @@ PICKER = '''
 for k, nm, n, about, img in NUS:
     PICKER += f'''
           <a class="ccard rv" href="haftara-{k}.html">
-            <span class="ccard__img"><img src="assets/{img}" alt="" loading="lazy" width="1600" height="900"><span class="ccard__label" data-edit="haftara.n_{k}_tag" data-label="תגית {nm}">בקרוב!</span></span>
+            <span class="ccard__img"><img src="assets/{img}" alt="" loading="lazy" width="1600" height="900"><span class="ccard__label" data-edit="haftara.n_{k}_tag" data-label="תגית {nm}">פתוח להרשמה</span></span>
             <span class="ccard__body">
               <h3 data-edit="haftara.n_{k}_h" data-label="כותרת {nm}">הפטרה בנוסח {nm}</h3>
               <p data-edit="haftara.n_{k}_p" data-label="תיאור {nm}">מבוא וטעמי ההפטרה, {n} תבניות מוקלטות וקריאה משותפת של הפטרת פנחס.</p>

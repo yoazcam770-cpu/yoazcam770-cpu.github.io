@@ -96,7 +96,23 @@
 
   // ---------- תשלום: טופס הרכישה נשלח לתוך חלון, ודף התשלום מוצג שם ----------
   const frame = $('#payframe');
-  $$('[data-pay-form]').forEach(slot => whenForm(slot, f => f.setAttribute('target', 'payframe')));
+  $$('[data-pay-form]').forEach(slot => whenForm(slot, f => {
+    f.setAttribute('target', 'payframe');
+    // בדף של נוסח מסוים: מסמנים מראש את הנוסח בטופס (הלקוח עדיין יכול לשנות)
+    const want = slot.dataset.nusach;
+    if (want) {
+      const norm = t => (t || '').replace(/["'״׳\s]/g, '');
+      const pick = () => {
+        const r = [...f.querySelectorAll('input[type=radio]')].find(x => {
+          const box = x.closest('label') || x.parentElement;
+          return norm(x.getAttribute('aria-label')) === norm(want) || norm(box && box.textContent) === norm(want);
+        });
+        if (r && !r.checked) { r.click(); r.checked = true; }
+        return !!r;
+      };
+      if (!pick()) { let k = 0; const iv = setInterval(() => { if (pick() || ++k > 25) clearInterval(iv); }, 400); }
+    }
+  }));
   frame?.addEventListener('load', () => { if (realLoad(frame)) { open(pay); $('.modal__panel', pay).scrollTop = 0; } });
 
   // ---------- שאל את יועז ----------
