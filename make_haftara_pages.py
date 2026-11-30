@@ -151,10 +151,10 @@ pages_dir = os.path.join(ROOT, 'src', 'pages')
 for k, nm, n, about, img in NUS:
     open(os.path.join(pages_dir, f'haftara-{k}.html'), 'w', encoding='utf-8', newline='\n').write(page(k, nm, n, about, img))
 
-# בורר נוסח בדף ההפטרה הראשי, אחרי הפתיחה
+# בורר נוסח בדף ההפטרה הראשי: הוסר לבקשת יועז (2026-11-30). הנוסח נבחר רק בטופס ההרשמה.
 hp = os.path.join(pages_dir, 'haftara.html')
 src = open(hp, encoding='utf-8').read()
-if 'id="nusach"' not in src:
+if False and 'id="nusach"' not in src:
     src = src.replace('    <section class="sec" id="learn"', PICKER.lstrip('\n') + '\n    <section class="sec" id="learn"', 1)
     assert 'id="nusach"' in src
     open(hp, 'w', encoding='utf-8', newline='\n').write(src)

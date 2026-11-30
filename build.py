@@ -39,7 +39,7 @@ TABS = [  # (מפתח, קובץ, שם הלשונית, אייקון)
     ('index', 'index.html', 'ראשי', 'home'),
     ('method', 'method.html', 'הקורס המלא', 'book'),
     ('gift', 'gift.html', 'המדריך החינמי', 'gift'),
-    ('haftara', 'haftara.html', 'לימוד הפטרות', 'scroll'),
+    ('haftara', 'haftara.html', 'לימוד טעמי הפטרה', 'scroll'),
     ('courses', 'courses.html', 'עוד קורסים', 'grid'),
     ('ask', 'ask.html', 'שאל את יועז', 'question'),
 ]
