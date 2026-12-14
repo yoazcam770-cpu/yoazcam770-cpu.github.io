@@ -625,3 +625,11 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--gold-deep); }
   .author { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .author__acts { justify-content: center; }
 }
+
+/* ===== מחיר מקורי מחוק ===== */
+.price__old { font-family: var(--serif); font-weight: 700; font-size: 34px; line-height: 1; color: var(--muted); margin-top: 14px; }
+.price__old s { text-decoration-thickness: 3px; text-decoration-color: #b4432f; }
+.price__old small { font-size: 16px; margin-inline-start: 4px; }
+.price__old + .price__num { margin-top: 4px; }
+.ccard__old { font-size: 19px; font-weight: 700; color: var(--muted); margin-inline-end: 8px; text-decoration-thickness: 2px; text-decoration-color: #b4432f; }
+.path__tag s { opacity: .7; text-decoration-thickness: 1.5px; }
