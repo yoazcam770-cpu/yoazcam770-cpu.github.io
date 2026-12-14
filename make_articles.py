@@ -236,6 +236,30 @@ def main():
         wr(a['file'], shell(tpl, key, a['file'], f'{a["title"]} | בטעם המקרא', a['desc'], 'parchment.jpg', body, ld))
         print('נבנה:', a['file'])
 
+    # שלושת המאמרים האחרונים בדף הבית (מתחלף בכל הרצה)
+    cards = '\n          '.join(card(a) for a in arts[:3])
+    block = f'''<!-- מאמרים אחרונים -->
+    <section class="sec" id="latest-articles" data-section="מאמרים אחרונים">
+      <div class="wrap">
+        <div class="head head--c rv">
+          <span class="kicker">מאמרים</span>
+          <h2 class="t">טיפים ותובנות <em>לקריאה בתורה</em></h2>
+        </div>
+        <div class="acards acards--3">
+          {cards}
+        </div>
+        <p class="rv" style="margin-top:32px;text-align:center"><a class="btn btn--line" href="articles.html"><span>לכל המאמרים</span></a></p>
+      </div>
+    </section>
+    <!-- /מאמרים אחרונים -->'''
+    home = rd('index.html')
+    if '<!-- מאמרים אחרונים -->' in home:
+        home = re.sub(r'<!-- מאמרים אחרונים -->.*?<!-- /מאמרים אחרונים -->', lambda m: block, home, flags=re.S)
+    else:
+        home = home.replace('\n  </main>', '\n    ' + block + '\n\n  </main>', 1)
+    wr('index.html', home)
+    print('עודכן: index.html')
+
     # מפת האתר
     sm = rd('sitemap.xml')
     sm = re.sub(r'  <url><loc>[^<]*article[^<]*</loc>.*?</url>\n', '', sm)
