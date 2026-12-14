@@ -32,6 +32,7 @@ IC = {
     'usb': svg('<rect x="7" y="9" width="10" height="13" rx="2"/><path d="M9 9V3h6v6M11 5.5h.01M13 5.5h.01"/>'),
     'mail': svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/>'),
     'alert': svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>', 2),
+    'doc': svg('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'),
     'check': svg('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
 }
 
@@ -41,6 +42,7 @@ TABS = [  # (מפתח, קובץ, שם הלשונית, אייקון)
     ('gift', 'gift.html', 'המדריך החינמי', 'gift'),
     ('haftara', 'haftara.html', 'לימוד טעמי הפטרה', 'scroll'),
     ('courses', 'courses.html', 'עוד קורסים', 'grid'),
+    ('articles', 'articles.html', 'מאמרים', 'doc'),
     ('ask', 'ask.html', 'שאל את יועז', 'question'),
 ]
 
@@ -174,7 +176,7 @@ def build():
     if SITE_URL:
         import datetime
         today = datetime.date.today().isoformat()
-        order = ['index.html', 'method.html', 'gift.html', 'haftara.html', 'courses.html', 'ask.html']
+        order = ['index.html', 'method.html', 'gift.html', 'haftara.html', 'courses.html', 'ask.html']  # דפי המאמרים נוספים ע"י make_articles.py (להריץ אחרי build.py)
         urls = ''.join(f'  <url><loc>{SITE_URL}{"" if f == "index.html" else f}</loc><lastmod>{today}</lastmod></url>\n' for f in order)
         open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
